@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs Julius's design kit for every project (user scope).
-# Mac / Linux:  bash setup/install.sh
+# Mac / Linux:  bash setup/install.sh        (add --all for the heavier optional skills)
 # Cloud:        paste setup/cloud-setup-script.sh into the environment's Setup script.
 set -u
 
@@ -31,27 +31,31 @@ FAILED=0
 
 add_marketplace anthropics/skills
 add_marketplace JuliusCaesar-bit/design-kit
-add_marketplace pbakaus/impeccable
 
 # Pull the latest version of both marketplaces before installing.
 claude plugin marketplace update anthropic-agent-skills >/dev/null 2>&1 || true
 claude plugin marketplace update design-kit >/dev/null 2>&1 || true
-claude plugin marketplace update impeccable >/dev/null 2>&1 || true
 
 # Anthropic official skills
 for p in document-skills example-skills claude-api; do
   install_plugin "$p@anthropic-agent-skills"
 done
 
-# Design kit
-for p in ux-ui-design taste-skill gsap-skills accesslint emil-kowalski-skills vercel-agent-skills \
-         shadcn bencium-controlled-ux-designer bencium-innovative-ux-designer bencium-impact-designer \
-         design-audit typography; do
+# Design kit: the core. One light kit plus one specialist per job.
+for p in ux-ui-design unslop emil-kowalski-skills gsap-skills vercel-agent-skills shadcn accesslint; do
   install_plugin "$p@design-kit"
 done
 
-# Impeccable by Paul Bakaus: design direction, craft floor, detect/audit/critique/polish
-install_plugin "impeccable@impeccable"
+# Heavier skills, only with --all. Impeccable and Taste Skill scored worse than no skill on Claude in Slop Bench (December 2026).
+if [ "${1:-}" = "--all" ]; then
+  add_marketplace pbakaus/impeccable
+  claude plugin marketplace update impeccable >/dev/null 2>&1 || true
+  install_plugin "impeccable@impeccable"
+  for p in taste-skill bencium-controlled-ux-designer bencium-innovative-ux-designer \
+           bencium-impact-designer design-audit typography; do
+    install_plugin "$p@design-kit"
+  done
+fi
 
 # UI UX Pro Max is already synced from Julius's claude.ai account. On a machine without it, run:
 #   claude plugin install ui-ux-pro-max@design-kit --scope user

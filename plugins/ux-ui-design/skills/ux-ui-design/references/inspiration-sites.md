@@ -42,7 +42,7 @@ the cloud environment settings. Then continue with the fallbacks at the bottom.
 
 ## Fallbacks when the sites are blocked
 
-1. `taste-skill:design-taste-frontend`: its library of researched directions from 247 curated gallery sites.
+1. `taste-skill:design-taste-frontend`: art direction from the brief (optional skill).
 2. `ui-ux-pro-max`: searchable database of styles, palettes, font pairings and product-type patterns.
 3. Emil Kowalski's skills for motion ideas: `animation-vocabulary`, `find-animation-opportunities`, `apple-design`.
 4. Ask the user for 2 or 3 screenshots or links of sites they like.

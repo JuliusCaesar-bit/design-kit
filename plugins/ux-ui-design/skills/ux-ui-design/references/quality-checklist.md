@@ -3,8 +3,8 @@
 Run before calling a page done. Fix and re-check until every box is ticked.
 
 ## Visual
-- [ ] Screenshots at 375, 768 and 1440 px reviewed (and dark mode if supported)
-- [ ] Nothing reads as a template: hero, sections and cards have a clear point of view
+- [ ] Screenshots at 390, 768 and 1440 px reviewed (and dark mode if supported)
+- [ ] Slop check from SKILL.md section 6 run, swap test passed
 - [ ] Type scale and spacing follow `DESIGN.md` tokens, no one-off values
 - [ ] Images are real, sharp, correctly cropped, with `next/image` sizes set
 - [ ] No em dashes in any copy

@@ -5,17 +5,25 @@
   },
   "metadata": {
     "description": "Julius's UX/UI design kit: the ux-ui-design master skill plus curated design, animation, component and accessibility skills.",
-    "version": "1.3.0"
+    "version": "2.0.0"
   },
   "plugins": [
     {
       "name": "ux-ui-design",
-      "description": "Master UX/UI design workflow. Run /ux-ui-design at the start of every website or app project.",
+      "description": "Julius's design kit: one light workflow, slop check and his taste. Run /ux-ui-design at the start of every website or app project.",
       "source": "./plugins/ux-ui-design"
     },
     {
+      "name": "unslop",
+      "description": "unslop by Damir Sokolovsky (CC BY 4.0): takes the generated look out of an existing screen, layer by layer.",
+      "source": {
+        "source": "github",
+        "repo": "heydamir/unslop"
+      }
+    },
+    {
       "name": "taste-skill",
-      "description": "tasteskill v2 by Leonxlnx: anti-slop art direction, researched design directions, redesign and style skills.",
+      "description": "Taste Skill 2.6 by Leonxlnx: brief-specific art direction, plus taste-copywriting. Optional and expensive to run.",
       "source": {
         "source": "github",
         "repo": "Leonxlnx/taste-skill"
@@ -36,7 +44,7 @@
     },
     {
       "name": "emil-kowalski-skills",
-      "description": "All of Emil Kowalski's design engineering skills: apple-design, animation, polish, UI review.",
+      "description": "Emil Kowalski's design engineering skills: animation, choreography, layout shift, UI research, polish and review.",
       "source": {
         "source": "github",
         "repo": "emilkowalski/skills"
@@ -48,15 +56,23 @@
         "./skills/animation-performance",
         "./skills/animation-vocabulary",
         "./skills/apple-design",
+        "./skills/ask-emil",
         "./skills/ask-sonner",
         "./skills/break-ui",
+        "./skills/choreograph",
         "./skills/emil-design-eng",
         "./skills/find-animation-opportunities",
+        "./skills/fix-layout-shift",
+        "./skills/gestures",
         "./skills/improve-animations",
+        "./skills/interrupt-ui",
+        "./skills/learn-taste",
         "./skills/mobile-native",
         "./skills/pick-ui-library",
         "./skills/prototype",
+        "./skills/remove-animations",
         "./skills/review-animations",
+        "./skills/ui-research",
         "./skills/write-swift"
       ]
     },

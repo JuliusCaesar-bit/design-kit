@@ -1,179 +1,171 @@
 ---
 name: ux-ui-design
-description: "UX/UI Design: Julius's master design workflow for every new website, landing page, web app, dashboard or redesign. Run it at the start of any new project or when the user says 'UX/UI Design', 'design this', 'build a website', 'make it look premium' or 'redesign'. It runs the full pipeline: brief, inspiration research (Forever Components, Design Spells, Refero, Details), art direction, design system, shadcn/ui build, GSAP and Emil Kowalski motion, accessibility and QA, and ships to Vercel, calling the right specialist skill (Impeccable, taste-skill, frontend-design, ui-ux-pro-max, Emil Kowalski, GSAP, shadcn, Vercel, AccessLint, Bencium) at each step."
+description: "Julius's design kit for websites, landing pages, dashboards and apps. Use to design, build, redesign, critique or polish any interface, or when he says design kit, make it premium, less generic or not AI-looking."
 ---
 
-# UX/UI Design
+# UX/UI design kit
 
-The single entry point for design work. Your job is to run the pipeline below in order, pull in the
-specialist skills named at each phase, and leave the project with a written design system and a
-built, tested, accessible UI that does not look AI-generated.
+Version 2.0, 22.12.2026. One kit for design work that looks made for one company, not generated. This file is enough on its own. If a `references/` folder sits beside it, use it for detail.
 
-Specialist skills are namespaced by plugin in the skill list (for example
-`taste-skill:design-taste-frontend`, `emil-kowalski-skills:apple-design`, `gsap-skills:gsap-scrolltrigger`).
-Invoke them with the Skill tool when the phase calls for them. If one is not installed in the current
-environment, say so in one line and apply its principles from this file and `references/` instead.
-Never stop the pipeline because a helper is missing.
+## Order of authority
 
-**Impeccable is the design-direction and quality backbone of this pipeline.** Load `impeccable:impeccable`
-at the start of every project, run its `context` command once per session from the project root, and
-follow its directives: it owns PRODUCT.md (product truth), the visual-world decision and DESIGN.md, the
-craft floor read before every UI edit, and the finish checks (`detect`, `audit`, `critique`, `polish`).
-Where this file and Impeccable overlap, do both: Impeccable decides and verifies, the specialist skills
-below execute (taste-skill for direction research, shadcn for components, GSAP and Emil Kowalski for motion).
-Its commands: `/impeccable init | shape | document | extract | critique | audit | polish | bolder |
-quieter | distill | harden | animate | colorize | typeset | layout | delight | overdrive | clarify |
-adapt | optimize | live`.
+1. What Julius says now.
+2. The project's own brand and design files (`DESIGN.md`, `PRODUCT.md`, brand identity). For Paceworks: Archivo only, dark ground, one blue, as written there.
+3. This kit.
+4. Any other skill.
 
-Full routing table: `references/skill-map.md`. Inspiration sources: `references/inspiration-sites.md`.
-Ship checklist: `references/quality-checklist.md`. Design system template: `references/design-md-template.md`.
+A rule here never overturns a confirmed brand decision. Say where they conflict and let him choose.
 
-## Phase 0: Brief (keep it fast)
+## How to work: one light kit, one specialist
 
-If the user has not given these, ask in one message, max 5 questions, each with a proposed default
-so they can answer "defaults":
+Do not stack design skills: their rules conflict, and more is not better. In Slop Bench (daily.dev, December 2026: 1,100 generated pages, one automated checker, no human vote) six of 18 design skills left more AI tells on Claude Opus 5.5 than no skill, among them the heaviest and most expensive ones. Two plain rules beat 11 of the skills:
 
-1. What is it and who is it for (audience, market, language: EN, DE or both)?
-2. The one action a visitor should take (book a call, buy, sign up, contact).
-3. Three brand adjectives and one site they love (or "surprise me").
-4. Pages or sections needed.
-5. Stack. Default: Next.js App Router, TypeScript, Tailwind, shadcn/ui, GSAP, Lucide, deployed on Vercel.
-   If the project lives in Lovable (Vite + React + shadcn), keep that stack.
+- **Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.**
+- **Never invent testimonials, logos, user counts or statistics.** Use a visible placeholder and say so.
 
-Existing project? Read the codebase first and run `taste-skill:redesign-existing-projects` and
-`design-audit:design-audit` to find what to keep before proposing anything new.
+So: follow this file, and load at most one specialist per job from the table at the end. Skip any that is not installed.
 
-Then record the answers as product truth with Impeccable: no `PRODUCT.md` yet means `/impeccable init`
-(its interview asks at most three focused questions and writes PRODUCT.md). Never invent proof:
-testimonials, client logos, results and statistics must be real and sourced, or left out.
+## 1. Decide the job
 
-## Phase 1: Inspiration research
+| Job | Do |
+|---|---|
+| Polish an existing page | Critique first (section 6), fix only what you found, keep palette, type and layout |
+| New page in an existing brand | Read the brand files, then sections 3 to 6 |
+| New brand or full redesign | Sections 2 to 6, show the direction and wait for his choice before building |
+| Critique only | Section 6, no code changes |
 
-Goal: 6 to 10 concrete references, each with a note on exactly what to borrow (layout, type pairing,
-color, a specific interaction or animation). No vague "clean and modern".
+If the page is already good, say so and suggest two or three small refinements. Never change a good screen just to make it different.
 
-1. Open the sources in `references/inspiration-sites.md` with whatever browsing is available
-   (a real browser via Playwright or Chrome tools first, WebFetch second). Search them with the
-   project's keywords and industry.
-2. Use `taste-skill:design-taste-frontend` for its researched direction library (247 curated gallery
-   sites) and `ui-ux-pro-max` to search styles, palettes and font pairings for the product type.
-3. For motion ideas, browse Design Spells and Forever Components, then name each effect precisely with
-   `emil-kowalski-skills:animation-vocabulary`.
-4. If the sites are unreachable (cloud network policy), say which host was blocked, tell the user they
-   can allow it in the environment's network settings, and continue with steps 2 and 3.
+## 2. Direction (new brand or redesign only)
 
-Write the references into the project's `DESIGN.md` moodboard section with links.
+Ask at most five questions in one message, each with a default he can accept. Then write five lines:
 
-5. Impeccable's new-work flow (`impeccable:impeccable`, reference `new-work.md`) turns the research into a
-   committed visual world: let it run its world and anti-reference steps on top of these references.
+- **Product:** what it does and for whom, in one sentence.
+- **Character:** two or three concrete words. Not clean, modern, sleek, premium or minimal: they fit every template.
+- **World:** the place or material the product belongs to. It sets the neutrals, the accent and the pictures.
+- **Moment:** the one or two places that get rich colour and detail. Everything else stays quiet.
+- **Signature:** one small detail only this product would have.
 
-## Phase 2: Art direction
+Look at three to six real references first and write down what each one lends (a layout relation, a type pairing, one interaction). His own screenshots and links come before galleries. A real reference improves the result more than any skill. Borrow relationships, never copy a screen.
 
-1. Generate 2 or 3 genuinely different directions, not variations of one. Use
-   `taste-skill:design-taste-frontend` and `example-skills:frontend-design`. For a bolder, typography-led
-   exploration use `bencium-innovative-ux-designer`; for a client who wants control over every visual
-   decision use `bencium-controlled-ux-designer`. For a fast visual comparison use
-   `emil-kowalski-skills:prototype`.
-2. Style variants when the brief points that way: `taste-skill:minimalist-ui` (editorial, calm),
-   `taste-skill:high-end-visual-design` (agency premium), `taste-skill:industrial-brutalist-ui` (raw, Swiss).
-   For Apple-like fluid, physical motion and polish: `emil-kowalski-skills:apple-design`.
-3. Present the directions in a short table (idea, type, palette, signature moment) and let the user pick.
-   Default recommendation for Julius's brands: refined, understated, premium, credible. No hype.
-4. Lock the chosen direction with Impeccable: its direction contract (mode, world, signature moment,
-   bans) is what the build and the finish review are measured against. Use `/impeccable shape` when the
-   user wants a confirmed brief before any code.
+Offer two or three truly different directions in a short table with one recommendation.
 
-## Phase 3: Design system
+## 3. Build rules
 
-Fill in `references/design-md-template.md` as `DESIGN.md` in the project root (or let Impeccable write
-it: `/impeccable document` records an existing system, `/impeccable extract` pulls tokens and components
-out of finished code), then encode it:
+**First screen**
+- Offer and next step clear in three seconds: headline, one sentence, one main action, at most one second action.
+- The headline names what the company does for whom. If it would fit a competitor, rewrite it.
+- Text on calm space. One dominant subject, preferably the real product.
 
-- Tokens as CSS variables (color, type scale, spacing, radius, shadow, motion durations and easings),
-  wired into Tailwind and the shadcn theme. Use `ckm:design-system` for the token architecture.
-- Typography: `typography:ui-typography`, one display face plus one text face via `next/font`.
-- Color: check every text and background pair for WCAG 2.2 AA contrast before moving on.
+**Layout**
+- One container, one spacing scale on a 4 px grid. Small gaps inside a group, large gaps between groups, more space above a heading than below it.
+- Change the composition along the page: a centred column with title, lead and card grid may appear once, not in every section.
+- Vary size by importance. One large item with two small ones beats three equal cards.
+- Never a card inside a card.
 
-## Phase 4: Build with shadcn/ui
+**Type**
+- One family per surface, two only if the brand has two. Hierarchy from size and width, two or three weights.
+- Headings in one face, one style and one colour. Sentence case. Same punctuation rule for every heading.
+- Body at least 16 px, 65 to 75 characters per line. No text under 11 px, also inside product pictures on phones.
+- Tabular figures for prices, dates and percentages.
 
-0. Read Impeccable's `reference/craft-floor.md` immediately before any UI edit. Its bans override
-   defaults from every other skill.
-1. Load the `shadcn:shadcn` skill. Use the shadcn MCP server (installed with the shadcn plugin) to
-   search the registry, blocks and third-party registries before writing a component by hand.
-2. New project: `npx shadcn@latest init`, then `npx shadcn@latest add --all` so every component is
-   available (only imported components end up in the bundle). Existing project: add on demand.
-3. Restyle components to the design system. Never ship the default shadcn look unchanged.
-4. Code quality: `vercel-agent-skills:react-best-practices` and `vercel-agent-skills:composition-patterns`.
-   Library choices (toasts, OTP, number inputs, charts): `emil-kowalski-skills:pick-ui-library`.
-5. Copy: `vercel-agent-skills:writing-guidelines` and `design:ux-copy`. Write in the user's voice,
-   concise and credible.
+**Colour and surface**
+- One neutral ramp, three text steps, one accent used rarely. Green and red only with a meaning.
+- Depth from surface steps and hairlines, or a shadow, not both.
+- Blur only where something really lies behind the glass.
 
-## Phase 5: Motion
+**Pictures**
+- Show the product working. A section must show a mechanism, not list claims.
+- Real material or clearly labelled examples. No stock handshakes, robots, glowing brains.
+- On phones show one readable part instead of the whole screen shrunk.
 
-1. Find where motion helps and where it does not: `emil-kowalski-skills:find-animation-opportunities`.
-2. Build micro-interactions with `emil-kowalski-skills:animate` and `emil-kowalski-skills:emil-design-eng`.
-3. Scroll, timelines, pinning, text reveals: GSAP via `gsap-skills:gsap-react` (useGSAP),
-   `gsap-skills:gsap-scrolltrigger`, `gsap-skills:gsap-timeline`, `gsap-skills:gsap-plugins`.
-   Page transitions: `vercel-agent-skills:react-view-transitions`.
-4. Performance: `emil-kowalski-skills:animation-performance` and `gsap-skills:gsap-performance`.
-   Animate transform and opacity only, honor `prefers-reduced-motion` everywhere.
-5. Review the result with `emil-kowalski-skills:review-animations` and `/impeccable animate` for
-   purpose and restraint (motion that does not answer an action or tell the story goes).
+**Copy**
+- A line stays only if it adds a fact. Delete leads that repeat the title.
+- Verbs on buttons. Name the thing, not the feeling. No hype words, no exclamation marks.
+- Never the long dash. German in Swiss spelling (ss), formal Sie for clients, CHF 1'250, 24.12.2026.
 
-## Phase 6: Quality gates (do not skip)
+**States**
+- Every control has hover, focus, active, disabled, loading and error. Every list has an empty state. Errors say what happened and what to do.
 
-Run every item in `references/quality-checklist.md`. The core gates:
+**Stack for new projects:** Next.js App Router, TypeScript, Tailwind, shadcn/ui restyled, Lucide icons, Vercel. A project in Lovable or with its own stack keeps it. Deploy previews by default, production only when he asks (`references/deploy.md`).
 
-- Accessibility: `accesslint:accessibility-scan` per page, `accesslint:accessibility-audit` before
-  launch, fix with `accesslint:accessibility-fix`. Cross-check with `design:accessibility-review`.
-- Stress test: `emil-kowalski-skills:break-ui` (long names, empty states, errors, slow network).
-- Guidelines: `vercel-agent-skills:web-design-guidelines` on the changed files.
-- Visual QA: `example-skills:webapp-testing` to screenshot every page at 375, 768 and 1440 px, light
-  and dark if supported. Look at the screenshots and fix what looks off. Repeat until clean.
-- Mobile feel: `emil-kowalski-skills:mobile-native`.
-- Impeccable gates: run `impeccable detect --json <changed files>` once the UI is finished and fix
-  every finding, then `/impeccable audit` (a11y, performance, responsive) and `/impeccable critique`
-  (heuristic scoring). Finish with `/impeccable polish`. For larger builds spawn the
-  `impeccable:impeccable-finish-reviewer` agent against the direction contract.
-- Final critique: `design-audit:design-audit` or `design:design-critique`.
+## 4. Motion
 
-## Phase 7: Ship
+- First ask whether it should move at all. Remove before you add.
+- One authored moment per page. No identical fade on every section, no endless loops without a meaning.
+- Content is visible without waiting for an animation and without JavaScript.
+- One entrance per container: if a panel slides in, its content is already there. In product UI a stagger is 30 to 80 ms per item and under 300 ms in total.
+- Every animation can be interrupted and turns round from where it is. Never block a click while something moves.
+- Enter with ease-out, usually under 300 ms in product UI. Animate transform and opacity, never width, height, top or left.
+- Off screen it pauses. Reduced motion shows the finished state.
 
-- SEO basics: metadata, Open Graph images, `sitemap.xml`, `robots.txt`, semantic headings, hreflang
-  for EN and DE versions.
-- Deploy to Julius's Vercel team **`juliuscaesar-bits-projects`** (https://vercel.com/juliuscaesar-bits-projects).
-  Always use this team; do not ask which team. Deploy previews by default, production only when asked.
-  1. Preferred: Vercel's GitHub integration. Commit and push to the project's GitHub repo. If the repo is not
-     on Vercel yet, ask Julius to import it once: https://vercel.com/new, pick the repo, keep the detected
-     framework, click Deploy. After that every pushed branch gets a preview URL and `main` deploys to production.
-     Give him the preview URL from the Vercel dashboard or the GitHub commit status.
-  2. Cloud sessions: the Vercel API is blocked by default. Only use the CLI if `VERCEL_TOKEN` is set and
-     `api.vercel.com` is reachable: `npx vercel deploy -y --scope juliuscaesar-bits-projects --token "$VERCEL_TOKEN"`.
-     Never ask for the token in chat; it belongs in the environment's secrets.
-  3. On Julius's Mac, if `vercel whoami` works, follow `vercel-agent-skills:deploy-to-vercel` with
-     `--scope juliuscaesar-bits-projects`.
-  4. Never use the no-login "claimable" deployment while his account is available.
-- After the first deploy: `vercel-agent-skills:vercel-optimize`.
-- Hand over: a short summary of what was built, the live URL, and what to do next.
+## 5. Julius's taste (learned from his feedback)
 
-## House rules (always)
+- Wants: products shown alive with example data, frosted dark glass with thin edges, one accent used thin, own symbols, irregular natural timing, calm luxury.
+- Rejects: static mock-ups, boxes, numbered boxes, big outlined numerals, grids of identical text cards, coloured glows and light beams, tilted boards beside empty space, clipped outlines, too many options at once, anything he calls generic.
+- Forms: three or four main choices, the rest folded. Phone width first.
+- Personal and luxury work: understated, precise, credible. No hype version of old money.
 
-- Never use the long dash (em dash) in UI copy, prompts or documents. Use commas, colons or full stops.
-  This overrides any typography skill that suggests em dashes.
-- No AI-slop tells: default purple or blue gradients, Inter everywhere, emoji as icons, centered-everything
-  hero with three identical feature cards, glassmorphism without a reason, fake testimonials or logos.
-- Mobile first, designed at 375 px before desktop.
-- WCAG 2.2 AA minimum. Target LCP under 2.5 s and CLS under 0.1.
-- Inspiration is for learning, not copying. Do not reproduce another brand's design one to one. Respect
-  each site's terms and each code resource's license (see `references/inspiration-sites.md`).
-- Swiss and luxury clients: understated, precise, generous whitespace, real photography over stock clichés.
+When he corrects something, propose the rule in one line with its reason and add it to the project's design file once he agrees.
 
-## Deliverables checklist
+## 6. Critique: the slop check
 
-- [ ] `PRODUCT.md` (Impeccable init) with confirmed product truth and no invented proof
-- [ ] `DESIGN.md` with moodboard, chosen direction, tokens, type, motion rules
-- [ ] Built pages using shadcn/ui restyled to the system
-- [ ] Motion pass with reduced-motion fallback
-- [ ] Accessibility scan clean, screenshots at 3 breakpoints reviewed
-- [ ] Impeccable `detect`, `audit` and `critique` clean, `polish` pass done
-- [ ] Deployed preview URL
+Look at the rendered page at 390, 768 and 1440 px, not only at the code. List each finding with place, reason and fix, most harmful first.
+
+One tell proves nothing. Three on one screen read as generated.
+
+| Tell | Fix |
+|---|---|
+| Pill or small label above the headline | Delete it |
+| One headline word in another font, italic or colour | One face, one colour |
+| Row of big statistics | One figure that matters, with source |
+| 1, 2, 3 or 01, 02, 03 as decoration | Number only a real sequence, once |
+| Three equal cards with icon, title, text | Unequal sizes, or show the thing |
+| Every section centred in the same scaffold | Change the composition |
+| Purple or blue gradients, gradient text, glows | Solid colour, surface steps |
+| Glass on everything | Solid surface, glass where it covers something |
+| Coloured stripe on one card edge | Full hairline or a tint |
+| Dark by habit with grey body text | Dark only as a brand decision, text at 4.5:1 |
+| Emoji, sparkle or glyph as icon | One icon set, one stroke |
+| Pulsing dots, floating chips, drifting decoration | Remove |
+| Trendy default fonts nobody chose | A face chosen for the character |
+| Cream page with an italic serif headline | Colour and face from the product's world |
+| FAQ as filler | Keep only questions clients really ask |
+
+**Swap test:** put a competitor's name on the page. If it still works, the page is not finished.
+
+**Squint test:** at a quarter of its size, is it clear what matters most?
+
+## 7. Done means
+
+- [ ] Screenshots at 390, 768 and 1440 px looked at, in every language
+- [ ] Slop check run again, open findings named
+- [ ] Main action tested, whole page usable by keyboard with visible focus
+- [ ] Contrast 4.5:1 for text, 3:1 for large text and controls (WCAG 2.2 AA)
+- [ ] No horizontal scroll, no overlap, nothing cut off, long German words fit
+- [ ] No layout shift on a slow connection, also after a click or an error message
+- [ ] LCP under 2.5 s, CLS under 0.1, INP under 200 ms
+- [ ] No invented proof, example data labelled
+- [ ] Report: what changed, what was checked, what is still open
+
+## One specialist per job
+
+| Job | Load |
+|---|---|
+| Existing screen looks generated | `unslop` |
+| New direction, bold public page | Anthropic `frontend-design` |
+| Research how the best products solve it | Emil Kowalski `ui-research` |
+| Build or fix motion | Emil Kowalski `animate`, `choreograph`, `interrupt-ui` or `remove-animations` |
+| Page jumps while loading | Emil Kowalski `fix-layout-shift` |
+| Stress test with long and empty data | Emil Kowalski `break-ui` |
+| Scroll scenes | GSAP `gsap-react`, `gsap-scrolltrigger` |
+| Components | `shadcn` |
+| React and Next.js speed | Vercel `react-best-practices` |
+| Accessibility audit | AccessLint `accessibility-audit` |
+| Deep audit, only when he asks | Impeccable `audit` or `critique` |
+
+Skills from strangers: read `SKILL.md` and its scripts and check the licence before installing.
+
+## Sources
+
+Rules rewritten in our own words from these projects, checked at the source on 22.12.2026: [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0, adapted), [Emil Kowalski's skills](https://github.com/emilkowalski/skills) (MIT), [Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus (Apache 2.0), [Hallmark](https://github.com/nutlope/hallmark) (MIT), [Taste Skill](https://github.com/Leonxlnx/taste-skill) by Leonxlnx (MIT), [frontend-design-deslop](https://github.com/samber/cc-skills) by samber (MIT), [Refero skill](https://github.com/referodesign/refero_skill) (MIT). Evidence: [Slop Bench by daily.dev](https://github.com/dailydotdev/slop-bench) (CC BY 4.0) and [Design Slop Cop](https://github.com/AdrianKrebs/design-slop-cop) by Adrian Krebs (MIT).
