@@ -88,8 +88,28 @@ Rules he gave:
   example a 3D model that turns and names its parts, either as an Apple style scroll driven
   image sequence (canvas + GSAP ScrollTrigger) or with React Three Fiber and a .glb model.
 
-Studio for tools and dashboards (added 23.12.2026): https://dribbble.com/RonDesignLab . He named it
-as the quality to reach. What to take from it and how: SKILL.md sections 2 and 4.
+## Ron Design Lab (added 23.12.2026)
+
+He named it as the quality to reach. Look again for every new direction and choose by project; the steps
+are in SKILL.md section 2.
+
+| Page | Good for |
+|---|---|
+| https://dribbble.com/RonDesignLab (`?page=2`, `?page=3` for older work) | Single screens: CRM, finance, health, travel, phone apps |
+| https://www.behance.net/rondesignlab | Behance profile, for longer presentations of a project |
+| https://rondesignlab.com | Public pages, case pages such as `/cases/cargo-tms-system-saas-ui-ux-design` |
+
+Seen there on 22. and 23.12.2026: [HubSpot Workspace, CRM sales dashboard](https://dribbble.com/shots/27994327-HubSpot-Workspace-CRM-Sales-Dashboard-UI-UX-Design),
+[Vexto, traffic platform](https://dribbble.com/shots/27951342-Vexto-Traffic-Management-Platform-Dashboard),
+[Fishbowl CRM on the phone](https://dribbble.com/shots/27910942-Fishbowl-CRM-Inventory-Management-Mobile-App).
+New work appears often, so start from the overview, not from these three.
+
+How to reach it (tried 23.12.2026)
+- Works: a real browser. The first study used Claude's built-in browser on his Mac for all three sites.
+- Partly: WebFetch on the overview returns titles and links. Loading two pictures through it failed.
+- Blocked: direct requests and a headless browser from a cloud session, unless `dribbble.com`,
+  `cdn.dribbble.com`, `www.behance.net` and `rondesignlab.com` are allowed in the environment settings.
+- Look at public pages like a visitor. No bulk download, no pictures kept in a project repository.
 
 ## What he settled in earlier projects, as general rules
 

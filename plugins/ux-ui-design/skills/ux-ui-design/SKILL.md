@@ -56,6 +56,11 @@ Look at three to six real references first and write down what each one lends (a
 4. Fill the rules with this project's colours, type and content. Take no picture, icon, logo or layout from the source.
 5. Test the rules with real data first: long names, zero, 200 rows, an error. Gallery shots never show those, and usability wins every conflict.
 
+**Ron Design Lab: look again for every project.** Julius's reference for this level is [their Dribbble page](https://dribbble.com/RonDesignLab) (more on `?page=2`, `?page=3`), [Behance](https://www.behance.net/rondesignlab) and [their own site](https://rondesignlab.com). Section 4 holds only what one business tool took from it. For a new direction or redesign, go back and choose what fits the project in hand:
+- Pick 5 to 10 works by the same kind of screen and user, not by the prettiest cover: CRM and finance for back offices, phone apps for consumer products, their site and case pages for public pages.
+- Open each work itself, since the overview shows only one picture. Look at the pictures in a real browser. A text fetch gives titles and links but not the design. If the site cannot be opened, say so, ask for two or three screenshots, and never describe a design from its title.
+- Run the five steps above, link the works used in the project's design file and name what each one lent.
+
 Offer two or three truly different directions in a short table with one recommendation.
 
 ## 3. Build rules
