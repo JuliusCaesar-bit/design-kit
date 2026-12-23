@@ -5,12 +5,12 @@ description: "Julius's design kit for websites, landing pages, dashboards and ap
 
 # UX/UI design kit
 
-Version 2.0, 22.12.2026. One kit for design work that looks made for one company, not generated. This file is enough on its own. If a `references/` folder sits beside it, use it for detail.
+Version 2.1, 23.12.2026. One kit for design work that looks made for one company, not generated. It belongs to no single brand: colours, type and character always come from the project in front of you. This file is enough on its own. If a `references/` folder sits beside it, use it for detail.
 
 ## Order of authority
 
 1. What Julius says now.
-2. The project's own brand and design files (`DESIGN.md`, `PRODUCT.md`, brand identity). For Paceworks: Archivo only, dark ground, one blue, as written there.
+2. The project's own brand and design files (`DESIGN.md`, `PRODUCT.md`, brand identity).
 3. This kit.
 4. Any other skill.
 
@@ -29,10 +29,11 @@ So: follow this file, and load at most one specialist per job from the table at 
 
 | Job | Do |
 |---|---|
-| Polish an existing page | Critique first (section 6), fix only what you found, keep palette, type and layout |
-| New page in an existing brand | Read the brand files, then sections 3 to 6 |
-| New brand or full redesign | Sections 2 to 6, show the direction and wait for his choice before building |
-| Critique only | Section 6, no code changes |
+| Polish an existing page | Critique first (section 7), fix only what you found, keep palette, type and layout |
+| New page in an existing brand | Read the brand files, then sections 3 to 7 |
+| New brand or full redesign | Sections 2 to 7, show the direction and wait for his choice before building, unless he said to go ahead |
+| Tool, dashboard, portal, app | Section 4 leads, section 3 for type, colour, copy and states |
+| Critique only | Section 7, no code changes |
 
 If the page is already good, say so and suggest two or three small refinements. Never change a good screen just to make it different.
 
@@ -48,9 +49,18 @@ Ask at most five questions in one message, each with a default he can accept. Th
 
 Look at three to six real references first and write down what each one lends (a layout relation, a type pairing, one interaction). His own screenshots and links come before galleries. A real reference improves the result more than any skill. Borrow relationships, never copy a screen.
 
+**Learning from a studio or product he admires** (also when he says "copy it"):
+1. Look at 10 to 30 of its screens, including phone and dense ones, not one hero shot.
+2. For each, note what carries the hierarchy, what stays plain, where the colour sits, how large the largest thing is next to the smallest, what has no frame.
+3. Keep only what repeats. Write it as five to eight rules with values.
+4. Fill the rules with this project's colours, type and content. Take no picture, icon, logo or layout from the source.
+5. Test the rules with real data first: long names, zero, 200 rows, an error. Gallery shots never show those, and usability wins every conflict.
+
 Offer two or three truly different directions in a short table with one recommendation.
 
 ## 3. Build rules
+
+For every surface. First screen, layout and pictures are written for public pages.
 
 **First screen**
 - Offer and next step clear in three seconds: headline, one sentence, one main action, at most one second action.
@@ -89,7 +99,61 @@ Offer two or three truly different directions in a short table with one recommen
 
 **Stack for new projects:** Next.js App Router, TypeScript, Tailwind, shadcn/ui restyled, Lucide icons, Vercel. A project in Lovable or with its own stack keeps it. Deploy previews by default, production only when he asks (`references/deploy.md`).
 
-## 4. Motion
+## 4. Product UI: tools, dashboards, portals
+
+A studio look comes from few decisions taken far, not from more decoration.
+
+**Start from the question**
+- Write down who opens the screen, how often, and the one question it must answer. Daily user: what do I decide now? Occasional client: what do you need from me, and how far are we?
+- The answer is the largest thing on the page, with its one action. The rest is a list below. If nothing is due, say so.
+- Order: title, key figures, work, charts. Two columns at most, the side column 360 to 400 px.
+- Client-facing screens get larger type, plain words instead of codes, one thing at a time.
+
+**Hierarchy**
+- Size does the work, not weight, boxes or colour. Large figures in medium weight, small quiet labels, two or three weights in total.
+- Three or four key figures stand on the bare page without a tile. Frame only what is worked in.
+- The page is one step darker than its cards (in a dark theme one step deeper), so cards need no border and no shadow. Shadow only for what floats.
+- One corner family: largest on cards, smaller on wells and fields, one shape for everything that is pressed.
+- The strongest neutral is the action colour: one filled button per area, the chosen tab the same. The accent stays for links, focus and the first chart series.
+- **One feature card per page** may carry full colour for what matters most now. Its hue has one meaning everywhere (decide, overdue, good).
+- Status is a dot or a pale capsule with a word, never a colour alone.
+
+**Navigation**
+- Up to seven places fit in a bar at the top and give the work the full width. More places, or deep nesting, need a sidebar.
+- Page tabs sit beside the title. The title names the place, so tabs never move when changed.
+- Phone: a bar at the foot with four places and "More", main action within reach of the thumb. Content fades out before the bar and is never hidden behind it.
+
+**Phone lists**
+- Never stack a desktop table into label and value pairs. One record is two short lines, about 64 px: name first, one quiet line of two or three facts, the amount or action at the right edge. The rest is one tap away.
+- Leave out what is the same in every row. Filters become small tiles, sorting one quiet line.
+- Test: a list page shows at least five records at 390 x 844, title and filters included.
+- Long decisions open as a sheet with the buttons fixed at its foot. Fields 16 px, targets 44 px.
+
+**Charts**
+- Fine lines, a quiet grid, few labels. Planned values hatched or pale. First series accent, second ink, others grey. Text keeps its size when the chart gets wider. Draw in once, then stand still.
+
+**Speed is part of the look**
+- A click answers at once: the pressed tab lights up, the old page stays until the new one is ready. No flash of grey placeholders.
+
+**Two themes, if any:** the same rules with other values. Compute the contrast of every text colour on every surface, do not judge by eye.
+
+### Starting values
+
+From one large redesign of an internal tool and its client portal (December 2026). Keep the relations, not the look: page tone, ink, accent, feature hues, typeface, corner character and signature come from the project. Round corners are one character, not a rule. If two projects come out as siblings, this was skipped.
+
+| Relation | Desktop | Phone |
+|---|---|---|
+| Page title | 48 / 56, weight 500, tracking -0.025em | 36 / 44 |
+| Key figure | 40 / 46, weight 500, tabular | 30 / 36 |
+| Card title | 20 / 26, weight 600 | same |
+| Text and rows | 14 to 15 (client-facing 15 to 16) | same, fields 16 |
+| Labels | 13 / 18, sentence case (client-facing 14) | same |
+| Card radius, padding, gap | 28, 26, 24 | 24, 18, 16 |
+| Row, control | 48 to 58, 40 to 46 | 64, 44 to 48 |
+
+**Redesigning a whole product:** list every screen, dialog and setting first and picture them with realistic sample data. Build tokens, frame and navigation, shared parts, then pages. Data, rights and functions stay the same. Check 768 to 1100 px, where navigation breaks first, and show before and after side by side. Details: `references/redesign.md`.
+
+## 5. Motion
 
 - First ask whether it should move at all. Remove before you add.
 - One authored moment per page. No identical fade on every section, no endless loops without a meaning.
@@ -99,16 +163,20 @@ Offer two or three truly different directions in a short table with one recommen
 - Enter with ease-out, usually under 300 ms in product UI. Animate transform and opacity, never width, height, top or left.
 - Off screen it pauses. Reduced motion shows the finished state.
 
-## 5. Julius's taste (learned from his feedback)
+## 6. Julius's taste (learned from his feedback)
 
-- Wants: products shown alive with example data, frosted dark glass with thin edges, one accent used thin, own symbols, irregular natural timing, calm luxury.
+It describes a level and a way of working, not a colour scheme.
+
+- Wants: products shown alive with example data, one accent used thin, own symbols, irregular natural timing, calm luxury. For dark showcase pages also frosted glass with thin edges.
 - Rejects: static mock-ups, boxes, numbered boxes, big outlined numerals, grids of identical text cards, coloured glows and light beams, tilted boards beside empty space, clipped outlines, too many options at once, anything he calls generic.
+- Tools: a flat dark dashboard of equal boxes with a sidebar "looks 2015". He named Ron Design Lab as the quality to reach, with usability still first. Client-facing screens should be the best ones.
+- Phone: he works on it. A table stacked into labels and values was "extremely" hard to scan. Every list and every decision must work at 390 px.
 - Forms: three or four main choices, the rest folded. Phone width first.
 - Personal and luxury work: understated, precise, credible. No hype version of old money.
 
-When he corrects something, propose the rule in one line with its reason and add it to the project's design file once he agrees.
+When he corrects something, propose the rule in one line with its reason and add it to the project's design file once he agrees. Only what would hold for another company belongs in this kit.
 
-## 6. Critique: the slop check
+## 7. Critique: the slop check
 
 Look at the rendered page at 390, 768 and 1440 px, not only at the code. List each finding with place, reason and fix, most harmful first.
 
@@ -118,11 +186,13 @@ One tell proves nothing. Three on one screen read as generated.
 |---|---|
 | Pill or small label above the headline | Delete it |
 | One headline word in another font, italic or colour | One face, one colour |
-| Row of big statistics | One figure that matters, with source |
+| Row of big statistics on a public page | One figure that matters, with source. In a tool, real key figures are the content |
 | 1, 2, 3 or 01, 02, 03 as decoration | Number only a real sequence, once |
 | Three equal cards with icon, title, text | Unequal sizes, or show the thing |
 | Every section centred in the same scaffold | Change the composition |
-| Purple or blue gradients, gradient text, glows | Solid colour, surface steps |
+| Purple or blue gradients, gradient text, glows | Solid colour, surface steps. One feature card in a tool may have a quiet light |
+| Every number in its own bordered tile | Figures on the bare page, larger |
+| Everything the same size and weight | Decide what matters most, make it two to three times larger |
 | Glass on everything | Solid surface, glass where it covers something |
 | Coloured stripe on one card edge | Full hairline or a tint |
 | Dark by habit with grey body text | Dark only as a brand decision, text at 4.5:1 |
@@ -136,10 +206,11 @@ One tell proves nothing. Three on one screen read as generated.
 
 **Squint test:** at a quarter of its size, is it clear what matters most?
 
-## 7. Done means
+## 8. Done means
 
 - [ ] Screenshots at 390, 768 and 1440 px looked at, in every language
 - [ ] Slop check run again, open findings named
+- [ ] Tools: the first thing seen answers the screen's question, and lists show five records on a phone
 - [ ] Main action tested, whole page usable by keyboard with visible focus
 - [ ] Contrast 4.5:1 for text, 3:1 for large text and controls (WCAG 2.2 AA)
 - [ ] No horizontal scroll, no overlap, nothing cut off, long German words fit
@@ -168,4 +239,4 @@ Skills from strangers: read `SKILL.md` and its scripts and check the licence bef
 
 ## Sources
 
-Rules rewritten in our own words from these projects, checked at the source on 22.12.2026: [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0, adapted), [Emil Kowalski's skills](https://github.com/emilkowalski/skills) (MIT), [Impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus (Apache 2.0), [Hallmark](https://github.com/nutlope/hallmark) (MIT), [Taste Skill](https://github.com/Leonxlnx/taste-skill) by Leonxlnx (MIT), [frontend-design-deslop](https://github.com/samber/cc-skills) by samber (MIT), [Refero skill](https://github.com/referodesign/refero_skill) (MIT). Evidence: [Slop Bench by daily.dev](https://github.com/dailydotdev/slop-bench) (CC BY 4.0) and [Design Slop Cop](https://github.com/AdrianKrebs/design-slop-cop) by Adrian Krebs (MIT).
+Rules rewritten in our own words, checked 22.12.2026: [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0, adapted), [Emil Kowalski](https://github.com/emilkowalski/skills), [Hallmark](https://github.com/nutlope/hallmark), [Taste Skill](https://github.com/Leonxlnx/taste-skill), [samber](https://github.com/samber/cc-skills), [Refero](https://github.com/referodesign/refero_skill) (MIT), [Impeccable](https://github.com/pbakaus/impeccable) (Apache 2.0). Evidence: [Slop Bench by daily.dev](https://github.com/dailydotdev/slop-bench) (CC BY 4.0), [Design Slop Cop](https://github.com/AdrianKrebs/design-slop-cop) (MIT). Section 4: our own redesign of 23.12.2026, with [Ron Design Lab](https://dribbble.com/RonDesignLab) as the level to reach; principles only, none of its designs.

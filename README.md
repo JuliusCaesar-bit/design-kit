@@ -1,7 +1,7 @@
 # Design Kit
 
-Julius's Claude Code plugin marketplace for UX/UI work. Version 2.0 (22.12.2026) is one light kit,
-`/ux-ui-design`, with a slop check and his design taste. It loads at most one specialist skill per job,
+Julius's Claude Code plugin marketplace for UX/UI work. Version 2.1 (23.12.2026) is one light kit,
+`/ux-ui-design`, with a slop check, his design taste and rules for tools and portals. It loads at most one specialist skill per job,
 because several popular design skills left more AI tells on Claude than no skill at all
 ([Slop Bench](https://github.com/dailydotdev/slop-bench), December 2026).
 

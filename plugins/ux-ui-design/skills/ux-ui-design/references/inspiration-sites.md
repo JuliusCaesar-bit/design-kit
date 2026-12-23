@@ -87,60 +87,35 @@ Rules he gave:
 - For a subject with a physical object (a car for driving instructors): explain the object, for
   example a 3D model that turns and names its parts, either as an Apple style scroll driven
   image sequence (canvas + GSAP ScrollTrigger) or with React Three Fiber and a .glb model.
-- Reference implementation: Paceworks OS, `src/components/site/board/` (BoardFilm, board-kit)
-  and `src/components/site/fahrlehrer/portal-board.tsx`.
 
-## Julius' design language, as settled on the Paceworks site (added 29.11.2026)
+Studio for tools and dashboards (added 23.12.2026): https://dribbble.com/RonDesignLab . He named it
+as the quality to reach. What to take from it and how: SKILL.md sections 2 and 4.
 
-What he accepted and rejected while the public site was rebuilt. Apply it to every site and
-product showcase of his unless he says otherwise.
+## What he settled in earlier projects, as general rules
 
-Surfaces and colour:
+Surfaces and colour
+- One look for every frame on a site. One accent per page, used thin, and every product board carries it
+  somewhere.
+- Depth comes from surface steps or a dark shadow. No halos, pools of light or animated border beams.
+- Green and red only where they mean something.
+- The outline of a highlighted row sits inside the row when the list clips its overflow.
 
-- Dark frosted glass: a thin bezel (a light ring, 6 px of lighter glass) around a near black
-  screen, tiles inside with a hairline edge and a soft top highlight. One look for every frame.
-- ONE accent per page, used thin: a line, a ring, a symbol, one tinted tile. Every board must
-  carry it somewhere; a board without it reads as unfinished.
-- No coloured glows, halos, pools of light or animated border beams around panels. Depth comes
-  from dark shadow only. Exception: the brand orb (Pace) keeps its blue glow; do not make it
-  frosty or grey.
-- Green and red only where they mean something (a delta, a live dot). Decorative green on lanes,
-  bars and feeds was rejected; use the ice blue range (176 198 255) instead.
-- Outlines of a highlighted row sit INSIDE the row (inset ring) when the list clips its overflow;
-  a ring cut off by the container was called "not clean".
+Motion
+- Work in progress: a quiet line with a light moving along it at an uneven tempo. Never bars in step.
+- New entries arrive at irregular times. A pause control is a quiet icon.
+- A still screen is complete: motion only on screen, a finished frame without it.
 
-Motion:
+Pictures and symbols
+- Small pictures are crops of the real product screen, each showing a different part.
+- Own symbols, kept in one file, instead of stock line icons.
 
-- "Agents at work" and similar: an empty horizontal line with a fluid light moving along it, at
-  an irregular tempo per lane (speed changes, short hesitations, uneven gaps). Never bars that
-  march in step.
-- New entries in a feed slide in with a spring and get one pass of light; arrival times are
-  irregular.
-- A pause control is a quiet icon, never a prominent button.
-- Still screens must be complete: motion only while on screen, a finished frame without it.
+Meaning before decoration
+- Show the mechanism: a task landing in one of three trays, a comment being answered on a draft. A
+  switch with a list of bullets "has no real meaning".
+- For before and after offers use a strong contrast and a handle the visitor drags.
+- Menus stay short: four cards in a panel.
+- Assistant chat: answers as plain text, suggestions as quiet rows with an arrow, one field with the
+  send button inside.
 
-Pictures and symbols:
-
-- Small pictures (service cards, menus, industry cards) are crops of the REAL animated board,
-  never photos or stock screenshots, and each one shows a different part so no two look alike.
-- Own symbols in filled rounded tiles instead of stock line icons, kept in one file.
-- No big outlined numerals, no numbered boxes, no grids of identical text cards.
-
-Meaning before decoration:
-
-- A section must show a mechanism. A switch with a list of bullets "has no real meaning": show
-  the thing happening instead (a task landing in one of three trays, tools as lanes running into
-  one system, a comment being answered on a draft).
-- A website offer needs a before and after with a strong contrast (a dated homepage against the
-  new one) and a handle the visitor drags.
-- Menus stay short: four cards in a menu panel, the fifth goes elsewhere.
-- Forms: never eleven choices at once. Show the three or four main ones and fold the rest into
-  one "more" line that opens on demand; design the phone width first.
-- An assistant's chat: answers as plain text beside the orb (no coloured bubbles), suggestions as
-  quiet rows with an arrow, one glass field with the send button inside, a line of travelling
-  light while it thinks.
-
-His words for what to avoid: "static", "boxes", "generic", "looks like Claude", "overlap, not
-clean", "too many options". Reference implementation: Paceworks OS, `src/components/site/`
-(`board/`, `glyphs.tsx`, `ui/glass.tsx`, `home/hero-board.tsx`, `about/agent-rules.tsx`,
-`about/tools-grid.tsx`, `showpieces/before-after.tsx`, `nova/`).
+His words for what to avoid: "static", "boxes", "generic", "looks like Claude", "looks 2015",
+"overlap, not clean", "too many options".
