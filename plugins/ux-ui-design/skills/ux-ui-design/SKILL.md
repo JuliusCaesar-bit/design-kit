@@ -5,7 +5,7 @@ description: "Julius's design kit for websites, landing pages, dashboards and ap
 
 # UX/UI design kit
 
-Version 2.1, 23.12.2026. One kit for design work that looks made for one company, not generated. It belongs to no single brand: colours, type and character always come from the project in front of you. This file is enough on its own. If a `references/` folder sits beside it, use it for detail.
+Version 2.2, 24.12.2026. One kit for design work that looks made for one company, not generated. It belongs to no single brand: colours, type and character always come from the project in front of you. This file is enough on its own. If a `references/` folder sits beside it, use it for detail.
 
 ## Order of authority
 
@@ -73,7 +73,9 @@ For every surface. First screen, layout and pictures are written for public page
 - Text on calm space. One dominant subject, preferably the real product.
 
 **Layout**
-- One container, one spacing scale on a 4 px grid. Small gaps inside a group, large gaps between groups, more space above a heading than below it.
+- One container, one spacing scale on a 4 px grid. Pick eight to ten steps, for example 4, 8, 12, 16, 24, 32, 48, 64, 96, and reuse them. Small gaps inside a group, large gaps between groups, more space above a heading than below it.
+- Public page to start from: container 1200, header text at most 760 wide, side margins 16 on a phone, 32 on a tablet, 48 on a desktop, 96 to 112 between sections (64 on a phone), 56 from section header to content, 20 to 24 between cards, 24 to 28 inside them, controls 44 or 56 high.
+- Spacing belongs to the parent (`gap`), not to margins on each part. Equal things get equal gaps, and text edges line up from section to section.
 - Change the composition along the page: a centred column with title, lead and card grid may appear once, not in every section.
 - Vary size by importance. One large item with two small ones beats three equal cards.
 - Never a card inside a card.
@@ -103,6 +105,40 @@ For every surface. First screen, layout and pictures are written for public page
 - Every control has hover, focus, active, disabled, loading and error. Every list has an empty state. Errors say what happened and what to do.
 
 **Stack for new projects:** Next.js App Router, TypeScript, Tailwind, shadcn/ui restyled, Lucide icons, Vercel. A project in Lovable or with its own stack keeps it. Deploy previews by default, production only when he asks (`references/deploy.md`).
+
+## Assets and components: go and get them
+
+This kit names the sources, it does not carry the files. For every project, open the sites in the browser, look at the live demos, choose for the job and load the pieces into that project.
+
+| Need | Go to | Load it | Licence, checked 24.12.2026 |
+|---|---|---|---|
+| Moving backgrounds, text, cards, small controls, AI status | [React Bits](https://reactbits.dev), about 240 free pieces, [full list](https://reactbits.dev/llms.txt) | `npx shadcn@latest add https://reactbits.dev/r/<Name>-TS-TW` | MIT with Commons Clause: fine in own and client products, never resell the pieces |
+| Base parts: dialog, menu, form, table | [shadcn/ui](https://ui.shadcn.com) | `npx shadcn@latest add <name>` | MIT |
+| Marquee, bento, device frames | [Magic UI](https://magicui.design) | `npx shadcn@latest add https://magicui.design/r/<name>.json` | MIT, Pro is paid |
+| Hero and card effects | [Aceternity UI](https://ui.aceternity.com/components) | `npx shadcn@latest add https://ui.aceternity.com/registry/<name>.json` | Own and client products yes, no templates to sell; All-Access is paid |
+| Patterns: date picker, upload, sidebar, stepper | [Untitled UI](https://www.untitledui.com/react), [AlignUI](https://www.alignui.com) | `npx untitledui@latest add <name>`; AlignUI: see its docs | Free base parts MIT, PRO is paid |
+| Whole animated designs in plain HTML | [Forever Components](https://forevercomponents.com/components/) | "Copy code" or "Download file" on the page | Free ones [MIT](https://forevercomponents.com/licence/), Pro packs are paid |
+| Small delightful details | [Design Spells](https://designspells.com) | Look, then build it yourself | Ideas only |
+| Sections and real screens | [Details](https://www.details.so/inspo), [Refero](https://refero.design), [Mobbin](https://mobbin.com), [Selected Screens](https://selectedscreens.com) | Look, free part only | Ideas only |
+| Icons | [Lucide](https://lucide.dev) | `npm i lucide-react` | ISC |
+| Typefaces | [Google Fonts](https://fonts.google.com), [Fontsource](https://fontsource.org) | `next/font`, or `npm i @fontsource-variable/<name>`; always self-hosted | Per font, mostly OFL |
+| Photos | [Unsplash](https://unsplash.com), [Pexels](https://www.pexels.com), [Wikimedia Commons](https://commons.wikimedia.org) | Download, convert to AVIF or WebP, note source and author | First two free, credit optional; Commons per file, credit usually required |
+| Motion, scroll, 3D | Motion, GSAP, Lenis, React Three Fiber | npm | Free to use, GSAP under its own no-charge licence |
+
+- **Paid parts** (React Bits Pro, Magic UI Pro, Aceternity All-Access, Untitled UI PRO, AlignUI Pro): no licence. Study the public preview, rebuild the idea with free parts, never copy or extract the code.
+- **Site blocked** (cloud session): most code also sits on GitHub (`DavidHDev/react-bits`, `magicuidesign/magicui`, `untitleduico/react`). Otherwise name the host he can allow. Never invent a component from memory and call it theirs.
+- A downloaded file is foreign code: read it before use and keep its licence comment. No logins, no paywall tricks, no bulk download.
+- Report the chosen pieces with link and licence, and keep that list in the project. Which piece for which job, and the way round a blocked site: `references/asset-sources.md`.
+
+**Component rules**
+1. Write the job in one line first, then look for a piece. If nothing fits, build it plainly.
+2. Budget: one live canvas on screen, one showpiece per section, two or three heavy pieces per page, one background effect for the whole site. Public site may move, client portal stays calm, internal tool moves only as feedback.
+3. Load raw pieces into one folder (`components/vendor/`). Remove demo colours, fonts, texts, pictures and icons. Colour, radius, type, spacing and timing come from the project's tokens.
+4. Wrap each piece in a project component. Pages use the wrapper, never the raw piece. Every visible text is a prop.
+5. One base system and one icon set per project. Borrow the look of a second kit, never install it beside the first.
+6. One component per job: one button, one field, one card, one dialog, each with all its states. A second version needs a reason.
+7. Heavy pieces load late and only from 1024 px with a mouse; phones get a still. Pixel ratio at most 1.5, paused off screen, finished frame for reduced motion.
+8. Keyboard, focus and labels survive the change. Decorative canvas is hidden from screen readers.
 
 ## 4. Product UI: tools, dashboards, portals
 
@@ -222,6 +258,7 @@ One tell proves nothing. Three on one screen read as generated.
 - [ ] No layout shift on a slow connection, also after a click or an error message
 - [ ] LCP under 2.5 s, CLS under 0.1, INP under 200 ms
 - [ ] No invented proof, example data labelled
+- [ ] Loaded pieces: demo content gone, project tokens only, source and licence noted
 - [ ] Report: what changed, what was checked, what is still open
 
 ## One specialist per job
