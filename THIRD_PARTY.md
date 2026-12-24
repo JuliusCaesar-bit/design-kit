@@ -16,5 +16,5 @@ Each keeps its original license file. Refresh them from upstream with `bash setu
 All other third-party plugins (impeccable from its own marketplace pbakaus/impeccable, unslop (CC BY 4.0), taste-skill, gsap-skills, emil-kowalski-skills, vercel-agent-skills,
 ui-ux-pro-max, Anthropic skills) are pulled straight from their own repositories at install time.
 
-The rules in `ux-ui-design` 2.0 are rewritten in our own words. Sources and credits are at the end of its SKILL.md.
+The rules in `ux-ui-design` 2.2 are rewritten in our own words. Sources and credits are at the end of its SKILL.md.
 unslop by Damir Sokolovsky (https://github.com/heydamir/unslop) is CC BY 4.0: keep the credit in copies.

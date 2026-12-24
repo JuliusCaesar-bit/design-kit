@@ -4,10 +4,17 @@ Run before calling a page done. Fix and re-check until every box is ticked.
 
 ## Visual
 - [ ] Screenshots at 390, 768 and 1440 px reviewed (and dark mode if supported)
-- [ ] Slop check from SKILL.md section 6 run, swap test passed
+- [ ] Slop check from SKILL.md section 7 run, swap test passed
 - [ ] Type scale and spacing follow `DESIGN.md` tokens, no one-off values
 - [ ] Images are real, sharp, correctly cropped, with `next/image` sizes set
 - [ ] No em dashes in any copy
+
+## Tools, dashboards, portals
+- [ ] The largest thing answers the screen's question; one feature card at most
+- [ ] Phone lists: two lines per record, five records visible at 390 x 844 px, nothing stacked into label and value
+- [ ] 768 to 1100 px: navigation complete, nothing under a floating bar
+- [ ] Contrast computed for every text colour on every surface, in each theme
+- [ ] A click answers at once, forms keep their entries after an error
 
 ## Interaction and motion
 - [ ] Every interactive element has hover, focus-visible, active and disabled states

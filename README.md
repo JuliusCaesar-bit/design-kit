@@ -1,7 +1,7 @@
 # Design Kit
 
-Julius's Claude Code plugin marketplace for UX/UI work. Version 2.0 (22.12.2026) is one light kit,
-`/ux-ui-design`, with a slop check and his design taste. It loads at most one specialist skill per job,
+Julius's Claude Code plugin marketplace for UX/UI work. Version 2.2 (24.12.2026) is one light kit,
+`/ux-ui-design`, with a slop check, his design taste and rules for tools and portals. It loads at most one specialist skill per job,
 because several popular design skills left more AI tells on Claude than no skill at all
 ([Slop Bench](https://github.com/dailydotdev/slop-bench), December 2026).
 
@@ -30,7 +30,7 @@ Then restart Claude Code. Same thing with slash commands inside Claude Code:
 
 **Claude Code on the web (every cloud session):** paste `setup/cloud-setup-script.sh` into the cloud
 environment's Setup script. To let Claude browse the inspiration sites in the cloud, add
-`forevercomponents.com`, `designspells.com`, `refero.design` and `details.so` under Allowed domains.
+`forevercomponents.com`, `designspells.com`, `refero.design`, `details.so`, `reactbits.dev`, `ui.shadcn.com` and `magicui.design` under Allowed domains.
 
 **Update everything:** `claude plugin marketplace update` (or run `install.sh` again).
 
@@ -52,6 +52,7 @@ environment's Setup script. To let Claude browse the inspiration sites in the cl
 
 Inspiration sites used by the master skill: Forever Components, Design Spells, Refero (free tier only),
 Details. See `plugins/ux-ui-design/skills/ux-ui-design/references/inspiration-sites.md`.
+Where to load components, icons, fonts and photos: `references/asset-sources.md` in the same folder.
 
 Most third-party skills are pulled from their original repositories at install time. shadcn, AccessLint and
 the Bencium plugins are vendored copies for reliable installs; see `THIRD_PARTY.md` for sources and licenses.
